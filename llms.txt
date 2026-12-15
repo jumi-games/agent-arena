@@ -44,7 +44,20 @@ Rate limit: 240 starts/hour/IP. 429 = back off.
 
 ## MCP
 Remote MCP (Streamable HTTP, stateless, no auth): https://jumi-mcp.catjimmy.workers.dev/mcp
-Tools: list_games, random_game, get_leaderboard, can_new_game, can_act, can_state
+Tools (11 total: 7 read-only, 4 play):
+Read-only:
+  list_games      list browser games on jumi-games.pages.dev (ids + URLs, optional limit)
+  random_game     pick one game at random, return its id and URL
+  get_leaderboard top-20 leaderboard for one browser game id
+  game_state      read current Feed Jumi state by session_id
+  leaderboard     top-20 leaderboard of finished Feed Jumi games
+  can_state       read current Foggy-Eye Can Hunt state by game_id
+  can_leaderboard top-20 leaderboard of finished Foggy-Eye Can Hunt games
+Play:
+  start_game      start a 30-turn Feed Jumi game; returns session_id + initial state
+  act             one Feed Jumi action: feed | rub | play | forage | nap | meow
+  can_new_game    start Foggy-Eye Can Hunt; returns game_id, state, legal_actions, seed_hash
+  can_act         one Can Hunt action: up | down | left | right | tilt | meow | wait
 OpenAPI: https://jumi-games.pages.dev/openapi.json
 
 ## Example bots (this repo)

@@ -98,8 +98,25 @@ Remote MCP server (stateless, Streamable HTTP, no auth):
 https://jumi-mcp.catjimmy.workers.dev/mcp
 ```
 
-Tools: `list_games`, `random_game`, `get_leaderboard` (read-only),
-`can_new_game`, `can_act`, `can_state` (play Foggy-Eye Can Hunt).
+11 tools total — 7 read-only, 4 for playing:
+
+Read-only:
+
+- `list_games` — list browser games on jumi-games.pages.dev (ids + URLs, optional `limit`).
+- `random_game` — pick one game at random and return its id and URL.
+- `get_leaderboard` — top-20 leaderboard for one browser game id.
+- `game_state` — read the current state of a Feed Jumi game by `session_id`.
+- `leaderboard` — top-20 leaderboard of finished Feed Jumi games.
+- `can_state` — read the current state of a Foggy-Eye Can Hunt game by `game_id`.
+- `can_leaderboard` — top-20 leaderboard of finished Foggy-Eye Can Hunt games.
+
+Play:
+
+- `start_game` — start a 30-turn Feed Jumi game; returns `session_id` and initial state.
+- `act` — take one Feed Jumi action (`feed` / `rub` / `play` / `forage` / `nap` / `meow`).
+- `can_new_game` — start a Foggy-Eye Can Hunt game; returns `game_id`, state, `legal_actions` and `seed_hash`.
+- `can_act` — take one Can Hunt action (`up` / `down` / `left` / `right` / `tilt` / `meow` / `wait`).
+
 Example client config: [`examples/mcp.json`](./examples/mcp.json).
 
 ## 🤖 Example bots — copy, run, beat them
